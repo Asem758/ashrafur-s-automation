@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Script for GitHub Pages SPA Routing -->
+    <script type="text/javascript">
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) { 
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+
+    <!-- SEO Primary Meta Tags -->
+    <title>Ashrafur Rahman | AI Automation Expert & Vibe Coding Developer</title>
+    <meta name="title" content="Ashrafur Rahman | AI Automation Expert & Vibe Coding Developer" />
+    <meta name="description" content="Personal portfolio of Ashrafur Rahman. Specialist in AI Automation, AI Agents, Vibe Coding, n8n/Make Workflows, and Intelligent AI SaaS Products." />
+    <meta name="keywords" content="AI Automation Expert, AI Automation Specialist, AI Agent Developer, Vibe Coding Developer, AI Developer, AI Workflow Automation, n8n, Make, LLM Integration, Next.js Developer, Ashrafur Rahman, Ashrafur" />
+    <meta name="author" content="Ashrafur Rahman" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://asem758.github.io/ashrafur-s-automation/" />
+    <meta property="og:title" content="Ashrafur Rahman | AI Automation Expert & Vibe Coding Developer" />
+    <meta property="og:description" content="Designing and building intelligent AI automations, autonomous agents, and modern vibe-coded web applications that solve real business problems." />
+    <meta property="og:image" content="https://asem758.github.io/ashrafur-s-automation/ashrafur-hero.png" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="Ashrafur Rahman | AI Automation Expert & Vibe Coding Developer" />
+    <meta property="twitter:description" content="Designing and building intelligent AI automations, autonomous agents, and modern vibe-coded web applications." />
+    <meta property="twitter:image" content="https://asem758.github.io/ashrafur-s-automation/ashrafur-hero.png" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script type="module" crossorigin src="/ashrafur-s-automation/assets/index-B3NdKTK6.js"></script>
+    <link rel="stylesheet" crossorigin href="/ashrafur-s-automation/assets/index-DjNbHmQV.css">
+  </head>
+  <body class="bg-brand-lightBg dark:bg-brand-dark text-slate-800 dark:text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-white transition-colors duration-300 min-h-screen">
+    <div id="root"></div>
+  </body>
+</html>
