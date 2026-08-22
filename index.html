@@ -5,6 +5,20 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
+    <!-- Script for GitHub Pages SPA Routing -->
+    <script type="text/javascript">
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) { 
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+
     <!-- SEO Primary Meta Tags -->
     <title>Ashrafur Rahman | AI Automation Expert & Vibe Coding Developer</title>
     <meta name="title" content="Ashrafur Rahman | AI Automation Expert & Vibe Coding Developer" />
@@ -14,16 +28,16 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://ashrafur.dev/" />
+    <meta property="og:url" content="https://asem758.github.io/ashrafur-s-automation/" />
     <meta property="og:title" content="Ashrafur Rahman | AI Automation Expert & Vibe Coding Developer" />
     <meta property="og:description" content="Designing and building intelligent AI automations, autonomous agents, and modern vibe-coded web applications that solve real business problems." />
-    <meta property="og:image" content="/ashrafur-hero.png" />
+    <meta property="og:image" content="https://asem758.github.io/ashrafur-s-automation/ashrafur-hero.png" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:title" content="Ashrafur Rahman | AI Automation Expert & Vibe Coding Developer" />
     <meta property="twitter:description" content="Designing and building intelligent AI automations, autonomous agents, and modern vibe-coded web applications." />
-    <meta property="twitter:image" content="/ashrafur-hero.png" />
+    <meta property="twitter:image" content="https://asem758.github.io/ashrafur-s-automation/ashrafur-hero.png" />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

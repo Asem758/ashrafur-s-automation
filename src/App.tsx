@@ -26,7 +26,7 @@ const ScrollToTop: React.FC = () => {
 export const App: React.FC = () => {
   return (
     <ThemeProvider>
-      <Router>
+      <Router basename={import.meta.env.BASE_URL}>
         <ScrollToTop />
         <div className="flex flex-col min-h-screen bg-brand-lightBg dark:bg-brand-dark text-slate-900 dark:text-slate-100 selection:bg-emerald-500 selection:text-white transition-colors duration-300">
           <Navbar />

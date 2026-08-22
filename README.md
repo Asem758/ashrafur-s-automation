@@ -1,21 +1,32 @@
 # Ashrafur Rahman — AI Automation & Vibe Coding Portfolio
 
+<div align="center">
+
+# 🌐 [Click Here to View Live Portfolio Website](https://asem758.github.io/ashrafur-s-automation/)
+
+[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-Visit_Website-00FF9D?style=for-the-badge&logo=google-chrome&logoColor=black)](https://asem758.github.io/ashrafur-s-automation/)
+[![GitHub Repo](https://img.shields.io/badge/GitHub_Repo-ashrafur--s--automation-181717?style=for-the-badge&logo=github)](https://github.com/Asem758/ashrafur-s-automation)
+
 [![React](https://img.shields.io/badge/React-18.3.1-blue.svg?logo=react)](https://reactjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.5.3-blue.svg?logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4.10-38B2AC.svg?logo=tailwind-css)](https://tailwindcss.com/)
 [![Vite](https://img.shields.io/badge/Vite-5.4.1-646CFF.svg?logo=vite)](https://vitejs.dev/)
-[![Build Status](https://img.shields.io/badge/Build-Passing-emerald.svg)](https://github.com/Asem758/ashrafur-s-automation)
+[![GitHub Pages](https://img.shields.io/badge/Deployed_with-GitHub_Pages-22C55E.svg?logo=github-pages)](https://asem758.github.io/ashrafur-s-automation/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+</div>
+
+---
 
 > **High-performance personal brand website positioning Ashrafur Rahman as an AI Automation Expert & Vibe Coding Developer.** Designed to showcase production AI agents, n8n/Make workflow architectures, LLM API integrations, and vibe-coded SaaS web applications.
 
 ---
 
-## 📌 Repository Information
+## 🔗 Public Live Website Information
 
+- **Live URL:** [https://asem758.github.io/ashrafur-s-automation/](https://asem758.github.io/ashrafur-s-automation/)
 - **Repository Name:** `ashrafur-s-automation`
 - **Author:** [Ashrafur Rahman](https://github.com/Asem758)
-- **Live Portfolio Link:** [https://github.com/Asem758/ashrafur-s-automation](https://github.com/Asem758/ashrafur-s-automation)
 - **Contact Email:** [ashrafurasem@gmail.com](mailto:ashrafurasem@gmail.com)
 - **Direct Phone:** +8801627774484
 - **Location:** Dhaka, Bangladesh
@@ -24,6 +35,7 @@
 
 ## 📖 Table of Contents
 
+- [Live Demo Link](#-public-live-website-information)
 - [Project Overview](#-project-overview)
 - [Problem Statement](#-problem-statement)
 - [Solution](#-solution)
@@ -34,6 +46,7 @@
 - [UI & Visual Showcase](#-ui--visual-showcase)
 - [Project Structure](#-project-structure)
 - [Installation & Setup](#-installation--setup)
+- [Deployment Information](#-deployment-information)
 - [Environment Variables](#-environment-variables)
 - [Development Process](#-development-process)
 - [Challenges & Solutions](#-challenges--solutions)
@@ -67,7 +80,7 @@ Furthermore, traditional portfolios fail to represent the modern paradigm of **V
 
 ---
 
-##💡 The Solution
+## 💡 The Solution
 
 This platform solves the visibility problem by framing every portfolio project as a **Detailed Production Case Study**. Visitors do not just see a link; they explore:
 - **Business Problem:** The real-world friction addressed.
@@ -118,18 +131,16 @@ Dedicated unique URLs (`/projects/:slug`) for full case study inspection:
 | Category | Technologies / Libraries |
 | :--- | :--- |
 | **Frontend Core** | React 18.3.1, TypeScript 5.5.3, Vite 5.4.1 |
-| **Routing** | React Router v6.26.0 |
+| **Routing** | React Router v6.26.0 (with `basename={import.meta.env.BASE_URL}`) |
 | **Styling & UI** | Tailwind CSS 3.4.10, PostCSS, Autoprefixer |
 | **Animations** | Framer Motion 11.3.28, Canvas Confetti 1.9.3 |
 | **Icons** | Lucide React 0.428.0, React Icons 5.3.0 |
 | **State & Context** | React Context API (Theme & Local State) |
-| **Architecture** | Decoupled Service Layer (`/src/services/`) for future API integration |
+| **Deployment** | GitHub Actions (`.github/workflows/deploy.yml`) + GitHub Pages |
 
 ---
 
 ## 📐 System Architecture
-
-The application is built using a clean, component-driven architecture that decouples UI components from data and API service integration.
 
 ```mermaid
 flowchart TD
@@ -157,28 +168,12 @@ flowchart TD
 
 ---
 
-## ⚡ Automation Workflow Logic
-
-For AI automation projects featured on the site, the typical execution flow follows this pattern:
-
-```
-[Trigger / Input] ──> [n8n / Make Webhook] ──> [AI Processing (GPT-4 / Claude)] ──> [Tool Execution / DB Update] ──> [Output / Alert]
-```
-
-1. **Input Stage:** Form submission, email attachment, or Webhook HTTP POST trigger.
-2. **Processing Stage:** n8n workflow parses data payload and calls LLM Vision / Text models.
-3. **AI Logic:** LLM executes function tool calling or extracts structured JSON.
-4. **Execution Stage:** Workflow writes to database (PostgreSQL / Airtable) or posts Slack alerts.
-5. **Output Stage:** User receives real-time response or automated notification.
-
----
-
 ## 🖼️ UI & Visual Showcase
 
 | View | Screenshot Asset |
 | :--- | :--- |
-| **Official Portrait & Hero Glow** | ![Ashrafur Rahman Hero](/public/ashrafur-hero.png) |
-| **Design Inspiration & Layout Reference** | ![Inspiration Reference](/public/inspiration-ref.jpg) |
+| **Official Portrait & Hero Glow** | ![Ashrafur Rahman Hero](./public/ashrafur-hero.png) |
+| **Design Inspiration & Layout Reference** | ![Inspiration Reference](./public/inspiration-ref.jpg) |
 
 ---
 
@@ -186,15 +181,19 @@ For AI automation projects featured on the site, the typical execution flow foll
 
 ```
 ashrafur-s-automation/
-├── index.html                  # HTML5 entry with SEO OpenGraph tags
+├── .github/
+│   └── workflows/
+│       └── deploy.yml          # Automated GitHub Pages CI/CD Pipeline
+├── index.html                  # HTML5 entry with SPA routing script
 ├── package.json                # Project dependencies & scripts
-├── vite.config.ts              # Vite compiler config & path aliases (@/*)
+├── vite.config.ts              # Vite compiler config & GitHub Pages base URL
 ├── tailwind.config.js          # Custom colors, animations & font families
 ├── postcss.config.js           # PostCSS Tailwind plugin configuration
 ├── tsconfig.json               # TypeScript strict typechecking configuration
 ├── .gitignore                  # Git exclusion rules
 ├── .env.example                # Sample environment variables
-├── public/                     # Static media assets
+├── public/                     # Static media assets & 404 fallback
+│   ├── 404.html                # GitHub Pages SPA 404 redirect fallback
 │   ├── ashrafur-hero.png       # Official graduation portrait
 │   └── inspiration-ref.jpg     # Visual layout reference
 └── src/
@@ -202,17 +201,14 @@ ashrafur-s-automation/
     ├── App.tsx                 # Master router setup & scroll restoration
     ├── globals.css             # Tailwind directives & glassmorphic utilities
     ├── types/
-    │   └── portfolio.ts        # TypeScript definitions for Project, Skill, Blog
+    │   └── portfolio.ts        # TypeScript definitions
     ├── data/
     │   └── portfolioData.ts    # Centralized mock data store for 7 projects & 8 posts
     ├── context/
     │   └── ThemeContext.tsx    # Light/Dark mode state manager
     ├── services/
     │   └── contactService.ts   # Decoupled backend-ready contact handler
-    ├── components/
-    │   ├── common/             # Reusable Badge & SectionHeader components
-    │   ├── layout/             # Sticky Navbar & Footer
-    │   └── home/               # Hero, About, Skills, Projects, Blog, Contact sections
+    ├── components/             # Navbar, Footer, Hero, About, Skills, Projects, Blog, Contact
     └── pages/                  # Standalone page views & detail routes
 ```
 
@@ -221,7 +217,7 @@ ashrafur-s-automation/
 ## ⚙️ Installation & Local Setup
 
 ### Prerequisites
-- **Node.js**: v18.0.0 or higher (v24.19.0 recommended)
+- **Node.js**: v18.0.0 or higher
 - **npm**: v9.0.0 or higher
 
 ### Steps
@@ -237,76 +233,26 @@ ashrafur-s-automation/
    npm install
    ```
 
-3. **Configure Environment Variables:**
-   ```bash
-   cp .env.example .env
-   ```
-
-4. **Launch Local Development Server:**
+3. **Launch Local Development Server:**
    ```bash
    npm run dev
    ```
    Open `http://localhost:3000` in your browser.
 
-5. **Build for Production:**
+4. **Build for Production:**
    ```bash
    npm run build
    ```
-   The compiled output will be generated in the `/dist` directory.
 
 ---
 
-## 🔐 Environment Variables
+## 🌐 Deployment Information
 
-The project uses `.env` files for configuration. See `.env.example` for details:
+The project is automatically deployed to **GitHub Pages** using **GitHub Actions**.
 
-| Variable | Description | Default / Example |
-| :--- | :--- | :--- |
-| `VITE_APP_TITLE` | Application Title | `Ashrafur Rahman \| AI Automation Portfolio` |
-| `VITE_SITE_URL` | Canonical Website URL | `https://ashrafur.dev` |
-
----
-
-## 🛠️ Development Process Case Study
-
-- **Phase 1: Planning & Strategy:** Defined brand positioning around AI Automation, AI Agents, and Vibe Coding. Mapped out 7 realistic case-study projects and 8 engineering articles.
-- **Phase 2: UI/UX & Design:** Selected a deep obsidian theme (`#090D16`) paired with neon emerald green accents (`#10B981`) and crimson highlights (`#EF4444`). Incorporated glassmorphic panels and responsive floating pills.
-- **Phase 3: Component Development:** Built modular React components with TypeScript strict mode enabled.
-- **Phase 4: State & Service Layer:** Implemented React Context for dark mode and created a decoupled `contactService.ts` to support future backend connection.
-- **Phase 5: Build & Verification:** Tested responsive breakpoints, typechecked with `tsc --noEmit`, and optimized bundle sizes using Vite.
-
----
-
-## ❓ Challenges & Solutions
-
-| Challenge | Technical Solution |
-| :--- | :--- |
-| **Preventing layout shifts during dark/light mode transitions** | Utilized CSS variables and root class updates inside `useEffect` with instant local storage retrieval. |
-| **Decoupling contact form UI from future backend infrastructure** | Created a service layer (`contactService.ts`) returning async Promises, enabling plug-and-play connection to Node.js/Express or n8n webhooks. |
-| **Maintaining smooth animations without performance drops** | Used CSS GPU acceleration (`transform`, `opacity`) via Framer Motion for 60fps animations. |
-
----
-
-## 📈 Results & Measured Metrics
-
-- **100% Type Safety:** Verified with zero TypeScript compiler warnings (`tsc --noEmit`).
-- **Production Performance:** Bundle size optimized under 400kB gzipped.
-- **100% Mobile Responsive:** Tested across mobile, tablet, and desktop viewports.
-
----
-
-## 🔒 Security & Privacy
-
-- **Zero Secret Leakage:** `.gitignore` excludes `.env` files, build output, and local tokens.
-- **Sanitized Inputs:** Contact form inputs are validated client-side before processing.
-
----
-
-## 🔮 Future Enhancements
-
-- [ ] **n8n Webhook Integration:** Connect contact form submissions directly to a self-hosted n8n instance for automated email notifications.
-- [ ] **Interactive AI Assistant Widget:** Embed an active conversational AI agent trained on Ashrafur's resume directly into the Hero section.
-- [ ] **Headless CMS Portal:** Connect blog posts to Sanity.io or Strapi for dynamic article publishing.
+### Automated Workflow (`.github/workflows/deploy.yml`)
+- Triggered automatically on every `git push` to the `main` branch.
+- Installs dependencies, runs TypeScript compilation, executes `npm run build`, and publishes the `/dist` output directory directly to GitHub Pages.
 
 ---
 
@@ -315,6 +261,7 @@ The project uses `.env` files for configuration. See `.env.example` for details:
 **Ashrafur Rahman**  
 *AI Automation Expert & Vibe Coding Developer*
 
+- **Live Website:** [https://asem758.github.io/ashrafur-s-automation/](https://asem758.github.io/ashrafur-s-automation/)
 - **LinkedIn:** [https://www.linkedin.com/in/ashrafur-rahman-asem/](https://www.linkedin.com/in/ashrafur-rahman-asem/)
 - **Facebook:** [https://www.facebook.com/ashrafur.asem](https://www.facebook.com/ashrafur.asem)
 - **GitHub:** [https://github.com/Asem758](https://github.com/Asem758)
@@ -326,4 +273,4 @@ The project uses `.env` files for configuration. See `.env.example` for details:
 
 ## 📄 License
 
-This project is licensed under the [MIT License](LICENSE). Feel free to use this codebase for inspiration and personal projects.
+This project is licensed under the [MIT License](LICENSE).
