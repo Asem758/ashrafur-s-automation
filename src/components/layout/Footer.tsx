@@ -17,9 +17,10 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* Col 1: Brand & Tagline */}
           <div className="space-y-4">
-            <Link to="/" className="flex items-center gap-2 text-2xl font-extrabold font-display text-white">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-white shadow-emerald-glow">
-                <Sparkles className="w-5 h-5" />
+            <Link to="/" className="flex items-center gap-2.5 text-2xl font-extrabold font-display text-white">
+              <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-white shadow-emerald-glow">
+                <Sparkles className="w-4 h-4" />
+                <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-red-500 ring-2 ring-slate-950" />
               </div>
               <span>
                 Ashrafur<span className="text-emerald-500 font-black">.</span>

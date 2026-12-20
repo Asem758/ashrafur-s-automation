@@ -4,13 +4,19 @@ import { motion } from 'framer-motion';
 import { SectionHeader } from '../common/SectionHeader';
 import { blogPostsData } from '../../data/portfolioData';
 import { Badge } from '../common/Badge';
+import { ProjectVisual } from '../common/ProjectVisual';
 import { Clock, ArrowRight, BookOpen } from 'lucide-react';
+import { assetUrl } from '../../utils/assetUrl';
 
-export const BlogSection: React.FC = () => {
-  const featuredPosts = blogPostsData.slice(0, 3);
+interface BlogSectionProps {
+  showAll?: boolean;
+}
+
+export const BlogSection: React.FC<BlogSectionProps> = ({ showAll = false }) => {
+  const posts = showAll ? blogPostsData : blogPostsData.slice(0, 3);
 
   return (
-    <section id="blog" className="py-20 bg-slate-950 dark:bg-black/90 relative overflow-hidden">
+    <section id="blog" className="py-24 bg-brand-lightBg dark:bg-brand-dark relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeader
           badgeText="Engineering Insights"
@@ -19,67 +25,75 @@ export const BlogSection: React.FC = () => {
         />
 
         {/* Blog Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {featuredPosts.map((post, idx) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {posts.map((post, idx) => (
             <motion.article
               key={post.slug}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="group flex flex-col justify-between rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-emerald-500/40 backdrop-blur-xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 shadow-xl hover:shadow-emerald-glow"
+              transition={{ duration: 0.4, delay: (idx % 3) * 0.08 }}
+              className="group flex flex-col justify-between rounded-2xl bg-white dark:bg-brand-card border border-slate-200/90 dark:border-slate-800 hover:border-emerald-500/45 overflow-hidden transition-all duration-300 hover:-translate-y-1.5 shadow-sm hover:shadow-emerald-glow"
             >
               <div>
-                {/* Cover Image Container */}
-                <div className="relative h-44 overflow-hidden bg-slate-950">
-                  <img
-                    src={post.coverImage}
-                    alt={post.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100"
+                {/* Bespoke Visual Cover */}
+                <div className="relative h-44 overflow-hidden border-b border-slate-200/70 dark:border-slate-800">
+                  <ProjectVisual
+                    slug={post.slug}
+                    category={post.category}
+                    className="group-hover:scale-[1.03] transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent opacity-80" />
-                  <div className="absolute top-3 left-3">
-                    <Badge variant="emerald">{post.category}</Badge>
+                  <div className="absolute top-3 left-3 z-20">
+                    <Badge
+                      variant="dark"
+                      className="bg-slate-950/80 backdrop-blur-md border-emerald-500/30 text-emerald-300"
+                    >
+                      {post.category}
+                    </Badge>
                   </div>
                 </div>
 
                 {/* Content */}
                 <div className="p-6 space-y-3">
-                  <div className="flex items-center gap-3 text-xs text-slate-400">
+                  <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
                     <span>{post.publishedAt}</span>
                     <span>•</span>
-                    <span className="flex items-center gap-1 text-emerald-400">
+                    <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium">
                       <Clock className="w-3.5 h-3.5" />
                       {post.readTime}
                     </span>
                   </div>
 
-                  <h3 className="text-lg font-bold text-white font-display group-hover:text-emerald-400 transition-colors line-clamp-2">
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white font-display group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors line-clamp-2 leading-snug">
                     {post.title}
                   </h3>
 
-                  <p className="text-xs text-slate-400 line-clamp-3 leading-relaxed">
+                  <p className="text-sm text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed">
                     {post.summary}
                   </p>
                 </div>
               </div>
 
               {/* Read Action Footer */}
-              <div className="p-6 pt-0 border-t border-slate-800/60 mt-4 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <img
-                    src={post.author.avatar}
-                    alt={post.author.name}
-                    className="w-6 h-6 rounded-full object-cover border border-emerald-500/40"
-                  />
-                  <span className="text-xs text-slate-300 font-medium">{post.author.name}</span>
+              <div className="px-6 py-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between bg-slate-50/50 dark:bg-white/[0.015]">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-7 h-7 rounded-full portrait-stage overflow-hidden border border-emerald-500/40 shrink-0">
+                    <img
+                      src={assetUrl(post.author.avatar)}
+                      alt={post.author.name}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                  <span className="text-xs text-slate-700 dark:text-slate-300 font-semibold">
+                    {post.author.name}
+                  </span>
                 </div>
 
                 <Link
                   to={`/blog/${post.slug}`}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-emerald-400 hover:text-emerald-300 transition-colors"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 dark:hover:text-emerald-300 transition-colors"
                 >
-                  <span>Read Article</span>
+                  <span>Read</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
@@ -88,16 +102,18 @@ export const BlogSection: React.FC = () => {
         </div>
 
         {/* View All Articles Link */}
-        <div className="mt-12 text-center">
-          <Link
-            to="/blog"
-            className="inline-flex items-center gap-2 text-sm font-bold text-emerald-400 hover:text-emerald-300 transition-colors"
-          >
-            <BookOpen className="w-4 h-4" />
-            <span>View All 8 Technical Articles & Guides</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
+        {!showAll && (
+          <div className="mt-12 text-center">
+            <Link
+              to="/blog"
+              className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-white dark:bg-brand-card border border-emerald-500/35 text-sm font-bold text-emerald-600 dark:text-emerald-400 hover:shadow-emerald-glow transition-all"
+            >
+              <BookOpen className="w-4 h-4" />
+              <span>View All {blogPostsData.length} Technical Articles</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

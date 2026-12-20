@@ -8,7 +8,7 @@ export const BlogPage: React.FC = () => {
 
   return (
     <div className="pt-16">
-      <BlogSection />
+      <BlogSection showAll />
     </div>
   );
 };
