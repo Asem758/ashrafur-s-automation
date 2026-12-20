@@ -190,10 +190,10 @@ export const HeroSection: React.FC = () => {
                       alt={personalDetails.name}
                       loading="eager"
                       decoding="async"
-                      className="w-full h-full object-cover object-top scale-[1.06] translate-y-1 filter contrast-[1.04] saturate-[1.05] group-hover:scale-[1.1] transition-transform duration-700"
+                      className="w-full h-full object-cover object-[50%_46%] filter contrast-[1.04] saturate-[1.05] group-hover:scale-[1.03] transition-transform duration-700"
                     />
                     {/* Subtle bottom vignette to ground the suit shoulders seamlessly */}
-                    <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-emerald-950/35 via-emerald-900/10 to-transparent pointer-events-none" />
+                    <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-emerald-950/30 via-emerald-900/10 to-transparent pointer-events-none" />
                   </div>
                 </div>
               </div>
@@ -202,7 +202,7 @@ export const HeroSection: React.FC = () => {
               <motion.div
                 animate={{ y: [0, -7, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -top-3 -left-2 sm:-left-6 px-3.5 py-2 rounded-full glass-panel text-slate-900 dark:text-emerald-300 text-xs font-bold flex items-center gap-2 shadow-emerald-glow z-20"
+                className="absolute -top-3 -left-2 sm:-left-8 px-3.5 py-2 rounded-full glass-panel text-slate-900 dark:text-emerald-300 text-xs font-bold flex items-center gap-2 shadow-emerald-glow z-20"
               >
                 <span className="w-6 h-6 rounded-full bg-emerald-500/15 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
                   <Zap className="w-3.5 h-3.5" />
@@ -210,11 +210,11 @@ export const HeroSection: React.FC = () => {
                 <span className="whitespace-nowrap">AI Automation Expert</span>
               </motion.div>
 
-              {/* Floating Role Pill — Middle Right */}
+              {/* Floating Role Pill — Middle Right (positioned clear of face) */}
               <motion.div
                 animate={{ y: [0, 7, 0] }}
                 transition={{ duration: 4.6, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-                className="absolute top-[58%] -right-3 sm:-right-7 px-3.5 py-2 rounded-full glass-panel text-slate-900 dark:text-emerald-300 text-xs font-bold flex items-center gap-2 shadow-emerald-glow z-20"
+                className="absolute top-[52%] -right-4 sm:-right-12 lg:-right-10 px-3.5 py-2 rounded-full glass-panel text-slate-900 dark:text-emerald-300 text-xs font-bold flex items-center gap-2 shadow-emerald-glow z-20"
               >
                 <span className="w-6 h-6 rounded-full bg-emerald-500/15 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
                   <Bot className="w-3.5 h-3.5" />
@@ -226,7 +226,7 @@ export const HeroSection: React.FC = () => {
               <motion.div
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
-                className="absolute -bottom-3 left-0 sm:left-2 px-3.5 py-2 rounded-full glass-panel text-slate-900 dark:text-emerald-300 text-xs font-bold flex items-center gap-2 shadow-emerald-glow z-20"
+                className="absolute -bottom-3 -left-2 sm:left-0 px-3.5 py-2 rounded-full glass-panel text-slate-900 dark:text-emerald-300 text-xs font-bold flex items-center gap-2 shadow-emerald-glow z-20"
               >
                 <span className="w-6 h-6 rounded-full bg-emerald-500/15 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
                   <Code2 className="w-3.5 h-3.5" />
@@ -235,7 +235,7 @@ export const HeroSection: React.FC = () => {
               </motion.div>
 
               {/* Location Micro-Badge */}
-              <div className="hidden sm:flex absolute bottom-6 -right-4 px-3 py-1 rounded-full bg-slate-900/90 dark:bg-white/95 text-white dark:text-slate-900 text-[11px] font-semibold items-center gap-1.5 shadow-lg z-20">
+              <div className="hidden sm:flex absolute bottom-3 -right-6 px-3 py-1 rounded-full bg-slate-900/90 dark:bg-white/95 text-white dark:text-slate-900 text-[11px] font-semibold items-center gap-1.5 shadow-lg z-20">
                 <MapPin className="w-3 h-3 text-red-400 dark:text-red-500" />
                 <span>Dhaka, BD</span>
               </div>

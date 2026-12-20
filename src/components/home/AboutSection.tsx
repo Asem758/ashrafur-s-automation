@@ -129,7 +129,7 @@ export const AboutSection: React.FC = () => {
                 <img
                   src={assetUrl('ashrafur-hero.png')}
                   alt={personalDetails.name}
-                  className="w-full h-full object-cover object-top scale-105"
+                  className="w-full h-full object-cover object-[50%_46%]"
                 />
               </div>
             </div>
