@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Sun, Moon, Sparkles, ArrowRight } from 'lucide-react';
+import { Menu, X, Sun, Moon, ArrowRight } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
+import { assetUrl } from '../../utils/assetUrl';
 
 export const Navbar: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
@@ -51,8 +52,14 @@ export const Navbar: React.FC = () => {
           onClick={() => handleNavClick('/')}
           className="flex items-center gap-2.5 group text-xl sm:text-2xl font-extrabold tracking-tight font-display text-slate-900 dark:text-white"
         >
-          <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-emerald-glow group-hover:scale-105 transition-transform duration-300">
-            <Sparkles className="w-4.5 h-4.5" />
+          <div className="relative w-10 h-10 rounded-xl p-[2px] bg-gradient-to-br from-emerald-400 to-teal-600 shadow-emerald-glow group-hover:scale-105 transition-transform duration-300 shrink-0">
+            <div className="w-full h-full rounded-[10px] overflow-hidden bg-slate-900">
+              <img
+                src={assetUrl('ashrafur-logo.jpg')}
+                alt="Ashrafur Rahman"
+                className="w-full h-full object-cover object-[50%_36%] scale-[1.18]"
+              />
+            </div>
             <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-red-500 ring-2 ring-white dark:ring-[#060B11]" />
           </div>
           <span>

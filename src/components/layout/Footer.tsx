@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, ArrowUp, Phone, Mail, MapPin, Github, Linkedin, Facebook } from 'lucide-react';
+import { ArrowUp, Phone, Mail, MapPin, Github, Linkedin, Facebook } from 'lucide-react';
 import { personalDetails } from '../../data/portfolioData';
+import { assetUrl } from '../../utils/assetUrl';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -18,8 +19,14 @@ export const Footer: React.FC = () => {
           {/* Col 1: Brand & Tagline */}
           <div className="space-y-4">
             <Link to="/" className="flex items-center gap-2.5 text-2xl font-extrabold font-display text-white">
-              <div className="relative w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-white shadow-emerald-glow">
-                <Sparkles className="w-4 h-4" />
+              <div className="relative w-10 h-10 rounded-xl p-[2px] bg-gradient-to-br from-emerald-400 to-teal-600 shadow-emerald-glow shrink-0">
+                <div className="w-full h-full rounded-[10px] overflow-hidden bg-slate-900">
+                  <img
+                    src={assetUrl('ashrafur-logo.jpg')}
+                    alt="Ashrafur Rahman"
+                    className="w-full h-full object-cover object-[50%_36%] scale-[1.18]"
+                  />
+                </div>
                 <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-red-500 ring-2 ring-slate-950" />
               </div>
               <span>
